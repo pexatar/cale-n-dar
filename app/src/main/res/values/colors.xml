@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Blu notte: lo stesso colore del cerchio su cui il launcher dell'utente appoggia ogni icona
+         (misurato su uno screenshot). Così l'icona non mostra più un "disco nero" dentro il cerchio. -->
+    <color name="ic_launcher_background">#212031</color>
+    <color name="window_background">#F4F4F4</color>
+    <color name="widget_foreground">#000000</color>
+</resources>

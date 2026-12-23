@@ -1,0 +1,109 @@
+# cale(N)dar
+
+A monochrome, dot-matrix calendar for Android, inspired by Nothing OS. Native Kotlin and Jetpack Compose, built directly on the
+system calendar provider: no account to create, no backend, no analytics, no `INTERNET` permission.
+
+<p align="center">
+<img src="docs/images/month.png" width="24%" alt="Month view">
+<img src="docs/images/month-day.png" width="24%" alt="Collapsed month with the day summary">
+<img src="docs/images/week.png" width="24%" alt="Week view">
+<img src="docs/images/editor.png" width="24%" alt="Event editor">
+</p>
+<p align="center">
+<img src="docs/images/agenda.png" width="24%" alt="Agenda">
+<img src="docs/images/week-light.png" width="24%" alt="Week view, light theme">
+<img src="app/src/main/res/drawable-night-nodpi/widget_preview_agenda.png" width="24%" alt="Agenda widget">
+<img src="app/src/main/res/drawable-night-nodpi/widget_preview_month.png" width="22%" alt="Month widget">
+</p>
+
+## Features
+
+- **Views**: month (collapses into a day summary as you drag), week, day, agenda and year, plus full-text search
+- **Pinch to zoom** on the hour grid, with the hour under your fingers held in place
+- **Recurring events**: create, edit or delete *this one*, *this and following* or *all*, including series with modified or deleted
+  occurrences
+- **Events**: multiple reminders, per-event colours from the account palette, location suggestions, duplicate, undo after delete
+- **Home screen widgets**: agenda and month, with generated previews on Android 15+
+- **Accessibility**: TalkBack labels and custom actions for every gesture, font scaling up to 200%, contrast checked by tests
+- Dark and light themes; English and Italian; 12/24-hour clock and first day of the week follow the device
+
+## Tech stack
+
+| | |
+|---|---|
+| Language / build | Kotlin 2.5, Android Gradle Plugin 9.5, version catalog, configuration cache |
+| UI | Jetpack Compose, Material 3 as a base with a custom design system |
+| Widgets | Glance |
+| Background work | WorkManager with content URI triggers |
+| Data | `CalendarContract` (the Android calendar provider), no local database |
+| Tests | JUnit 4, Robolectric with native graphics, Compose UI tests |
+| SDK | `minSdk` 34 (Android 14), `targetSdk` 37 |
+
+## Architecture
+
+Single module, single activity, one `ViewModel`, unidirectional data flow. Screens are split into a stateful entry point and a
+stateless composable, so that every state can be rendered in a test.
+
+```
+app/src/main/java/it/progetti/calendario/
+├── data/       CalendarRepository (provider access), recurrence rules, preferences
+├── ui/         one package per screen, shared components, theme and design tokens
+├── widget/     Glance widgets, updates and previews
+└── game/       a small easter egg
+```
+
+A few decisions worth knowing about:
+
+- **The provider is the single source of truth.** The repository exposes `Flow`s driven by a `ContentObserver`; nothing is cached,
+  so changes made elsewhere show up on their own.
+- **Writes are atomic and minimal.** Each edit is one `applyBatch` that touches only the columns that changed since the form was
+  opened, and returns an explicit result (`DONE`, `FAILED`, `GONE`).
+- **Series with touched occurrences are rebuilt.** Exceptions are bound to their original start time, so moving the series under
+  them would orphan them. `SeriesMove` computes the new series, its `EXDATE`s and the detached events in wall-clock time.
+- **Deletion is deferred.** The event disappears at once, but the provider is only written when the undo window closes, so undo never
+  has to recreate anything.
+- **Zoom does not recompose.** The hour height is read only in the layout and draw phases, and scroll and height change in the same
+  forced remeasure, before the frame is drawn.
+- **Design tokens** (`ui/theme/Tokens.kt`) hold every colour, size and radius used by the app and the widgets.
+
+## Building
+
+Requirements: JDK 17 and the Android SDK (platform 37.2, build tools 37.0.0). Android Studio is optional.
+
+```sh
+./gradlew assembleDebug        # debug APK in app/build/outputs/apk/debug/
+./gradlew testDebugUnitTest    # full test suite, no device needed
+./gradlew lintRelease
+```
+
+Release builds need your own signing key: see [`keystore/README.txt`](keystore/README.txt). `tools/release.ps1` is the author's
+release script and pins the author's certificate fingerprint; change it if you use it.
+
+## Testing
+
+The suite runs entirely on the JVM. Besides unit tests for recurrence and layout logic, it includes:
+
+- **Flow tests** that drive the real UI against an in-memory calendar provider with transactional batches and failure injection
+- **An inventory of rendered screens** in both themes, at 12 and 24 hours and at several font scales, used for before/after pixel
+  comparison (`app/build/screens/inventario/`)
+- **Accessibility tests**: spoken labels, no unnamed clickable element in any screen, contrast ratios, no clipped numbers at 200% text
+
+The screenshots above are generated by `ReadmeScreenshotsTest`.
+
+## Permissions and privacy
+
+The app requests `READ_CALENDAR` and `WRITE_CALENDAR`. The remaining manifest entries (`WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`,
+`ACCESS_NETWORK_STATE`, `FOREGROUND_SERVICE`) are merged in by WorkManager.
+
+Events never leave the calendar provider, which syncs them with your account as usual. The only data handed to another service is the
+text typed in the location field, sent to Android's `Geocoder` to suggest addresses.
+
+## Notes
+
+- Code comments and test names are in Italian. Some refer to `docs/piano.md` and `docs/bibbia-grafica.md`, internal planning and design
+  notes that are not published.
+- This repository is a snapshot of a personal project, updated release by release. There is no licence yet: the code is here to be
+  read, but all rights are reserved.
+- The dot-matrix typeface is [Doto](https://github.com/oliverlalan/Doto), SIL Open Font License 1.1 (see [`licenses/`](licenses)).
+- Not affiliated with or endorsed by Nothing Technology or Google. All trademarks belong to their owners.
+- Built with the help of [Claude Code](https://claude.com/claude-code).

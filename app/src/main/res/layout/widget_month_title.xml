@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Titolo del widget Mese: il nome del mese a puntini (immagine, vedi HeaderRenderer.monthViews).
+  La descrizione per TalkBack viene impostata dal codice, insieme all'immagine.
+-->
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_month_image"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:adjustViewBounds="true"
+    android:maxHeight="40dp"
+    android:scaleType="fitStart"
+    android:tint="@color/widget_foreground"
+    tools:ignore="ContentDescription" />

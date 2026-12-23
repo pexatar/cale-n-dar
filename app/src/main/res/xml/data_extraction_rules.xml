@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Backup e trasferimento dei dati di cale(N)dar (Android 12+): NIENTE, scelta dell'utente del 17/12/2026.
+  - L'app salva solo le sue impostazioni (calendari nascosti, vista, ultimo calendario, memoria dei luoghi):
+    gli eventi stanno già nel calendario Google, non qui.
+  - Calendari nascosti e ultimo calendario sono numeri validi solo su QUESTO telefono: copiati su un altro
+    indicherebbero calendari sbagliati. La memoria dei luoghi è personale e si ricostruisce dal calendario.
+  - "root" e "device_root" sono tutta l'area privata dell'app (impostazioni, database, file).
+  - Nessuna sezione per il trasferimento verso iPhone: richiede la stessa app su iPhone, che non esiste.
+  Va insieme a android:allowBackup="false" nel manifest.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="./" />
+        <exclude domain="device_root" path="./" />
+        <exclude domain="external" path="./" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="./" />
+        <exclude domain="device_root" path="./" />
+        <exclude domain="external" path="./" />
+    </device-transfer>
+</data-extraction-rules>

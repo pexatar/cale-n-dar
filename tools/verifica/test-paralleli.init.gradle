@@ -1,0 +1,5 @@
+// Fa girare i test su 4 processi invece di uno: stessi test, molto meno tempo. Non cambia la build del progetto.
+// Dalla cartella del progetto:
+//   ./gradlew -I tools/verifica/test-paralleli.init.gradle testDebugUnitTest lintRelease assembleRelease -q
+// Se passa, tools/release.ps1 riconosce che i test sono già stati fatti e non li ripete.
+allprojects { tasks.withType(Test).configureEach { maxParallelForks = 4 } }

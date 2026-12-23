@@ -1,0 +1,15 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.cxx/
+.DS_Store
+# Chiave di firma: tenuta FUORI da git (vedi keystore/README.txt)
+keystore/*.jks
+keystore/keystore.properties
+APK/
+# Screenshot di riferimento dell'utente (non fanno parte del codice)
+IMG/

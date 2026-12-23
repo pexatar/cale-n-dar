@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Intestazione del widget Agenda: la data grande a puntini (immagine, vedi HeaderRenderer).
+  L'orologio di sistema che stava sotto è stato tolto su richiesta dell'utente (2026-12-17).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- wrap_content: l'immagine resta alla sua misura naturale e si restringe solo se manca spazio
+         (con match_parent + fitStart veniva ingrandita fino a riempire tutta la riga) -->
+    <ImageView
+        android:id="@+id/widget_date_image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
+        android:maxHeight="48dp"
+        android:scaleType="fitStart"
+        android:tint="@color/widget_foreground"
+        tools:ignore="ContentDescription" />
+</LinearLayout>

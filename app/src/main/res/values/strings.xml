@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  English: the international fallback, used whenever the phone (or the app) is not set to Italian.
+  Italian, the main language, is in values-it/strings.xml. Every name must exist in BOTH files.
+  Words shown in CAPITALS (days, sections, bottom bar) are written normally here: the code capitalises them.
+-->
+<resources>
+    <string name="app_name" translatable="false">cale(N)dar</string>
+
+    <!-- Widget picker: with two widgets, the app name alone is not enough -->
+    <string name="widget_agenda_label">Agenda</string>
+    <string name="widget_description">The date in dots and your upcoming events.</string>
+    <string name="widget_month_label">Month</string>
+    <string name="widget_month_description">The month at a glance: tap a day to open it.</string>
+
+    <!-- Common -->
+    <string name="common_cancel">Cancel</string>
+    <string name="common_undo">Undo</string>
+    <string name="common_ok">OK</string>
+    <string name="common_back">Back</string>
+    <string name="common_untitled">(Untitled)</string>
+    <string name="common_more">+%1$d</string>
+    <!-- Month and year, e.g. "December 2026" -->
+    <string name="common_month_year">%1$s %2$d</string>
+
+    <!-- Main screen -->
+    <string name="main_calendars">Calendars</string>
+    <string name="main_go_today">Go to today</string>
+    <string name="main_new_event">New event</string>
+    <string name="main_view_month">Month</string>
+    <string name="main_view_week">Week</string>
+    <string name="main_view_day">Day</string>
+    <string name="main_view_agenda">Agenda</string>
+    <string name="year_view">Year view</string>
+
+    <!-- Day summary and empty day -->
+    <string name="day_tap_to_add">Tap to add an event</string>
+    <string-array name="day_free_phrases">
+        <item>Nothing planned.\nThe couch approves.</item>
+        <item>A free day:\nno meetings, no excuses.</item>
+        <item>Empty agenda,\nlight heart.</item>
+        <item>Nothing here.\nNot even a reminder to breathe.</item>
+        <item>Your calendar is taking a break.\nAre you?</item>
+        <item>Nothing scheduled:\nperfect for one more coffee.</item>
+        <item>Free time.\nConquer the world or take a nap?</item>
+        <item>All quiet.\nEnjoy the silence.</item>
+        <item>No events on the horizon.\nJust dots and good vibes.</item>
+        <item>A blank day, like a fresh page.\nWrite something nice on it.</item>
+    </string-array>
+
+    <!-- Search -->
+    <string name="search_open">Search</string>
+    <string name="search_hint">Search events</string>
+    <string name="search_help">Search titles, places and notes, from a year ago to two years ahead.</string>
+    <string name="search_none">No results for “%1$s”</string>
+    <string name="search_clear">Clear</string>
+
+    <!-- Agenda -->
+    <string name="agenda_nothing_today">Nothing planned today</string>
+    <string name="agenda_end">Nothing planned after %1$s</string>
+    <!-- Italian needs "l'" before 8 and 11; English uses the same sentence -->
+    <string name="agenda_end_elided">Nothing planned after %1$s</string>
+    <string name="day_first">1</string>
+
+    <!-- Time grid -->
+    <string name="grid_all_day">all\nday</string>
+
+    <!-- Event times -->
+    <string name="time_all_day">All day</string>
+    <string name="time_range">%1$s – %2$s</string>
+    <string name="time_range_next_day">%1$s – %2$s (%3$s)</string>
+    <string name="time_from">From %1$s</string>
+    <string name="time_until">Until %1$s</string>
+
+    <!-- Clock (time picker) -->
+    <string name="clock_hours">Hours</string>
+    <string name="clock_minutes">Minutes</string>
+    <plurals name="clock_hour_value">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <plurals name="clock_minute_value">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+
+    <!-- Reminders -->
+    <string name="reminder_none">No reminder</string>
+    <string name="reminder_at_start">At the time of the event</string>
+    <plurals name="reminder_minutes_before">
+        <item quantity="one">%1$d minute before</item>
+        <item quantity="other">%1$d minutes before</item>
+    </plurals>
+    <plurals name="reminder_hours_before">
+        <item quantity="one">%1$d hour before</item>
+        <item quantity="other">%1$d hours before</item>
+    </plurals>
+    <plurals name="reminder_days_before">
+        <item quantity="one">%1$d day before</item>
+        <item quantity="other">%1$d days before</item>
+    </plurals>
+    <string name="reminder_by_email">%1$s (email)</string>
+
+    <!-- Recurrence -->
+    <plurals name="recurrence_days">
+        <item quantity="one">Every day</item>
+        <item quantity="other">Every %1$d days</item>
+    </plurals>
+    <plurals name="recurrence_weeks">
+        <item quantity="one">Every week</item>
+        <item quantity="other">Every %1$d weeks</item>
+    </plurals>
+    <plurals name="recurrence_months">
+        <item quantity="one">Every month</item>
+        <item quantity="other">Every %1$d months</item>
+    </plurals>
+    <plurals name="recurrence_years">
+        <item quantity="one">Every year</item>
+        <item quantity="other">Every %1$d years</item>
+    </plurals>
+    <string name="recurrence_generic">Recurring event</string>
+    <!-- E.g. "Every week (Mon, Wed)" -->
+    <string name="recurrence_on_days">%1$s (%2$s)</string>
+    <string name="recurrence_precise">specific days</string>
+    <string name="recurrence_until">%1$s, until %2$s</string>
+    <string name="recurrence_until_elided">%1$s, until %2$s</string>
+    <plurals name="recurrence_count">
+        <item quantity="one">%1$s, once</item>
+        <item quantity="other">%1$s, %2$d times</item>
+    </plurals>
+
+    <!-- Event detail -->
+    <string name="detail_duplicate">Duplicate</string>
+    <string name="detail_edit">Edit</string>
+    <string name="detail_delete">Delete</string>
+    <string name="undo_event_deleted">Event deleted</string>
+    <string name="detail_date_range">From %1$s\nto %2$s</string>
+    <string name="detail_read_only">This calendar is read-only: the event can\'t be changed.</string>
+    <string name="detail_delete_title">Delete this event?</string>
+    <string name="detail_delete_recurring">This event repeats. What do you want to delete?</string>
+    <string name="detail_delete_single">The event will also be deleted from the synced Google calendar.</string>
+    <string name="detail_error_delete">The event couldn\'t be deleted. Please try again.</string>
+
+    <!-- New / edit event form -->
+    <string name="editor_new">New event</string>
+    <string name="editor_edit">Edit</string>
+    <string name="editor_save">Save</string>
+    <string name="editor_title_hint">Title</string>
+    <string name="editor_all_day">All day</string>
+    <string name="editor_start">Starts</string>
+    <string name="editor_end">Ends</string>
+    <string name="editor_location">Location</string>
+    <!-- Suggestions under the Location field -->
+    <string name="editor_places_used">Used before</string>
+    <string name="editor_places_recent">Recent</string>
+    <string name="editor_places_addresses">Addresses</string>
+    <string name="editor_places_source">Addresses from Android\'s service</string>
+    <string name="editor_notes">Notes</string>
+    <string name="editor_add_reminder">Add reminder</string>
+    <string name="repeat_never">Does not repeat</string>
+    <string name="repeat_change">Change repetition</string>
+    <string name="repeat_forever">Forever</string>
+    <string name="repeat_until">Until %1$s</string>
+    <plurals name="repeat_times">
+        <item quantity="one">Once</item>
+        <item quantity="other">%1$d times</item>
+    </plurals>
+    <string name="repeat_change_end">Change the end</string>
+    <string name="repeat_pick_date">Pick a date</string>
+    <string name="editor_change_reminder">Change reminder</string>
+    <string name="editor_remove_reminder">Remove reminder: %1$s</string>
+    <!-- Read by TalkBack on the tappable parts of the form -->
+    <string name="editor_calendar">Calendar</string>
+    <string name="editor_change_date">Change date</string>
+    <string name="editor_change_time">Change time</string>
+    <string name="editor_recurring_note">Recurring event: when you press SAVE you choose what the changes apply to.</string>
+    <string name="editor_exception_note">Part of a recurring event: changes apply only to this occurrence.</string>
+    <string name="editor_no_writable_calendar">No editable calendar</string>
+    <string name="editor_error_title">Write a title for the event.</string>
+    <string name="editor_error_calendar">There\'s no editable calendar to save to.</string>
+    <string name="editor_error_end">The end can\'t be before the start.</string>
+    <string name="editor_error_save">The event couldn\'t be saved. Please try again.</string>
+    <string name="editor_error_gone">This event no longer exists: it may have been deleted on another device.</string>
+    <string name="editor_error_series_mix">In this series the calendar and the date can\'t be changed together. Save one first, then the other.</string>
+    <!-- Recurring event: what the changes apply to (the two buttons are also used when deleting) -->
+    <string name="series_title">What to change?</string>
+    <string name="series_text">This event repeats. Which occurrences do you want to change?</string>
+    <string name="series_one">Only this one</string>
+    <string name="series_next">This and following</string>
+    <string name="series_all">All occurrences</string>
+    <string name="series_only_one_title">Only this one?</string>
+    <string name="series_only_one_text">You changed the date or time: this applies only to this occurrence, the others stay as they are.</string>
+    <string name="series_note_split">Occurrences you had already changed on their own become separate events.</string>
+    <string name="series_note_texts">The new title, location and notes also apply to occurrences you had already changed on their own.</string>
+    <string name="series_only_one_guests">This series has guests and occurrences already changed: the date and time of all of them are changed in Google Calendar. Here the change applies only to this occurrence.</string>
+    <string name="series_only_one_days">This series repeats on specific days: the day can be changed only for this occurrence, the others stay as they are.</string>
+    <string name="series_text_repeat">You changed how often it repeats. Where should it start?</string>
+    <string name="series_only_all_repeat">You changed how often it repeats: this applies to the whole series.</string>
+    <string name="editor_error_series_guests">This series has guests and occurrences already changed: how often it repeats is changed in Google Calendar.</string>
+    <string name="editor_error_series_days">This series repeats on specific days: the day and the end can\'t be changed together. Save one first, then the other.</string>
+    <string name="series_only_all_title">All occurrences?</string>
+    <string name="series_only_all_text">You changed the calendar: this applies to all occurrences.</string>
+    <string name="editor_discard_title">Discard changes?</string>
+    <string name="editor_discard_text">Your changes will be lost.</string>
+    <string name="editor_discard_exit">Discard</string>
+
+    <!-- Event colour; the names are Google's -->
+    <string name="color_title">Colour</string>
+    <string name="color_change">Change colour</string>
+    <string name="color_calendar">Calendar colour</string>
+    <string name="color_custom">Custom colour</string>
+    <string name="color_number">Colour %1$d</string>
+    <string name="color_lavender">Lavender</string>
+    <string name="color_sage">Sage</string>
+    <string name="color_grape">Grape</string>
+    <string name="color_flamingo">Flamingo</string>
+    <string name="color_banana">Banana</string>
+    <string name="color_tangerine">Tangerine</string>
+    <string name="color_peacock">Peacock</string>
+    <string name="color_graphite">Graphite</string>
+    <string name="color_blueberry">Blueberry</string>
+    <string name="color_basil">Basil</string>
+    <string name="color_tomato">Tomato</string>
+
+    <!-- Calendars panel -->
+    <string name="calendars_title">Calendars</string>
+    <string name="refresh">Refresh</string>
+    <string name="calendars_empty">No calendars found on this phone. Add a Google account in Android settings.</string>
+
+    <!-- Welcome and permission -->
+    <string name="permission_hello">Hello</string>
+    <string name="permission_text">To show your events I need access to the calendars on this phone (for example, your Google ones). The app never sends your events to anyone: only the place you type goes to Android\'s address service, to suggest the full address.</string>
+    <string name="permission_allow">Allow access</string>
+    <string name="permission_settings">Open app settings</string>
+
+    <!-- "4 in a row" game -->
+    <string name="game_title">4 in a row</string>
+    <string name="game_exit">Exit game</string>
+    <string name="game_mode_cpu">Vs phone</string>
+    <string name="game_mode_two">2 players</string>
+    <string name="game_level_easy">Easy</string>
+    <string name="game_level_medium">Medium</string>
+    <string name="game_level_hard">Hard</string>
+    <string name="game_you">You</string>
+    <string name="game_phone">Phone</string>
+    <string name="game_white">White</string>
+    <string name="game_black">Black</string>
+    <string name="game_red">Red</string>
+    <string name="game_score">%1$d – %2$d</string>
+    <string name="game_you_won">You won! The phone is speechless.</string>
+    <string name="game_phone_won">The phone won. Rematch?</string>
+    <string name="game_player_won">%1$s wins!</string>
+    <string name="game_draw">Draw. Full board, honour to both.</string>
+    <string name="game_phone_thinking">The phone is thinking…</string>
+    <string name="game_phone_turn">Phone\'s turn</string>
+    <string name="game_your_turn">Your turn: pick a column</string>
+    <string name="game_player_turn">%1$s\'s turn</string>
+    <string name="game_new">New game</string>
+
+    <!-- Widgets -->
+    <!-- Sample events in the widget previews -->
+    <string name="widget_preview_birthday">Anna\'s birthday</string>
+    <string name="widget_preview_gym">Gym</string>
+    <string name="widget_today">Today</string>
+    <string name="widget_tomorrow">Tomorrow</string>
+    <!-- Short day and number, e.g. "Thu 25" -->
+    <string name="widget_day">%1$s %2$d</string>
+    <!-- Big date of the Agenda widget, e.g. "Thu December 17" -->
+    <string name="widget_date">%1$s %3$s %2$d</string>
+    <string name="widget_no_events">Nothing planned for the next few days</string>
+    <string name="widget_no_permission">Open the app to allow access to your calendars.</string>
+
+    <!-- Spoken by TalkBack instead of abbreviations, numbers and gestures -->
+    <string name="voice_pair">%1$s, %2$s</string>
+    <string name="voice_today">today</string>
+    <string name="voice_no_events">no events</string>
+    <plurals name="voice_events">
+        <item quantity="one">%1$d event: %2$s</item>
+        <item quantity="other">%1$d events: %2$s</item>
+    </plurals>
+    <plurals name="voice_more_events">
+        <item quantity="one">%1$d more event</item>
+        <item quantity="other">%1$d more events</item>
+    </plurals>
+    <string name="voice_zoom_in">Make hours taller</string>
+    <string name="voice_zoom_out">Make hours shorter</string>
+    <string name="voice_month_collapse">Collapse month</string>
+    <string name="voice_month_expand">Expand month</string>
+    <string name="voice_week">Week</string>
+    <string name="voice_open_maps">Open in maps</string>
+    <string name="voice_open_day">Open day</string>
+    <string name="voice_date">Date</string>
+    <string name="voice_repeat">Repeat</string>
+    <string name="voice_reminders">Reminders</string>
+    <string name="voice_busy">has events</string>
+    <string name="voice_column_empty">Column %1$d, empty</string>
+    <plurals name="voice_column">
+        <item quantity="one">Column %1$d, %2$d piece: %3$s</item>
+        <item quantity="other">Column %1$d, %2$d pieces, from the bottom: %3$s</item>
+    </plurals>
+    <string name="voice_move">%1$s, column %2$d. %3$s</string>
+    <string name="voice_drop">Drop the piece</string>
+</resources>
