@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/Android-14%2B-3D3D42?style=flat-square&labelColor=000000" alt="Android 14 or later">
   <img src="https://img.shields.io/badge/Kotlin-2.5-3D3D42?style=flat-square&labelColor=000000" alt="Kotlin 2.5">
   <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-3D3D42?style=flat-square&labelColor=000000" alt="Jetpack Compose">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT--0-3D3D42?style=flat-square&labelColor=000000" alt="License: MIT-0"></a>
   <img src="https://img.shields.io/badge/languages-EN%20%C2%B7%20IT-3D3D42?style=flat-square&labelColor=000000" alt="English and Italian">
 </p>
 
@@ -20,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> &nbsp;·&nbsp; <a href="#widgets">Widgets</a> &nbsp;·&nbsp; <a href="#under-the-hood">Under the hood</a> &nbsp;·&nbsp; <a href="#building">Building</a> &nbsp;·&nbsp; <a href="#privacy">Privacy</a>
+  <a href="#features">Features</a> &nbsp;·&nbsp; <a href="#widgets">Widgets</a> &nbsp;·&nbsp; <a href="#under-the-hood">Under the hood</a> &nbsp;·&nbsp; <a href="#building">Building</a> &nbsp;·&nbsp; <a href="#privacy">Privacy</a> &nbsp;·&nbsp; <a href="#license">License</a>
 </p>
 
 <br>
@@ -136,12 +137,17 @@ typed in the location field, sent to Android's `Geocoder` to suggest addresses.
 The app requests `READ_CALENDAR` and `WRITE_CALENDAR`. The other manifest entries (`WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`,
 `ACCESS_NETWORK_STATE`, `FOREGROUND_SERVICE`) are merged in by WorkManager.
 
+## License
+
+[MIT No Attribution](LICENSE) (MIT-0): use, change, sell or redistribute the code for any purpose, with no conditions and no credit required.
+
+Third-party assets keep their own licenses: the [Doto](https://github.com/oliverlalan/Doto) typeface is under the SIL Open Font License 1.1
+(see [`licenses/`](licenses)), and the "duplicate" icon comes from Google's Material Icons, Apache License 2.0.
+
 ## Notes
 
 - Code comments and test names are in Italian. Some refer to `docs/piano.md` and `docs/bibbia-grafica.md`, internal notes that are not
   published.
-- This is a snapshot of a personal project, updated release by release. There is no licence yet: the code is here to be read, but all rights
-  are reserved.
-- The dot-matrix typeface is [Doto](https://github.com/oliverlalan/Doto), SIL Open Font License 1.1 (see [`licenses/`](licenses)).
+- This is a snapshot of a personal project, updated release by release in spare time. Feedback is welcome; support is not guaranteed.
 - Not affiliated with or endorsed by Nothing Technology or Google. All trademarks belong to their owners.
 - Built with the help of [Claude Code](https://claude.com/claude-code).
