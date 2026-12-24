@@ -48,6 +48,7 @@
   <tr><td nowrap><b>Undo</b></td><td width="100%">A dot-matrix countdown after every deletion</td></tr>
   <tr><td nowrap><b>Accessible</b></td><td width="100%">TalkBack labels and custom actions for every gesture, text up to 200%, contrast checked by tests</td></tr>
   <tr><td nowrap><b>At home on your phone</b></td><td width="100%">Dark and light themes, 12/24-hour clock and first day of the week follow the device</td></tr>
+  <tr><td nowrap><b>One more thing</b></td><td width="100%"><i>Some days are worth holding on to. Today, for instance.</i></td></tr>
 </table>
 
 ## Widgets
