@@ -65,6 +65,8 @@ class WholeWords(private val max: TextUnit, private val min: TextUnit) : TextAut
             val free = Constraints(maxWidth = constraints.maxWidth)
             chosen = generateSequence(max.value) { it - STEP }.takeWhile { it >= min.value }.map { it.sp }
                 .firstOrNull { !performLayout(free, text, it).breaksAWord() } ?: max
+            // Compose disegna l'ultima prova fatta: dev'essere quella nello spazio vero, altrimenti una riga di troppo resta tagliata a metà
+            performLayout(constraints, text, chosen)
         }
         return chosen
     }

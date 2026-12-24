@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.TouchInjectionScope
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
@@ -18,6 +19,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import it.progetti.calendario.data.EventInstance
@@ -208,6 +210,21 @@ class HourZoomTest {
         compose.runOnIdle { hour = 100f }
         compose.waitForIdle()
         assertEquals(listOf(1, 1, 1), listOf(placed("Cena"), placed("09:00"), placed("Milano")))
+    }
+
+    /** Difetto della 1.0.64: in mezz'ora la seconda riga di un titolo si vedeva tagliata a metà, invece di "Call with…". */
+    @Test
+    fun `evento breve con un titolo su due righe - solo righe intere, anche dopo lo zoom`() {
+        show(listOf(event("Call with Sam", 9, 0, 30)), days = 7)
+        for (h in listOf(56f, 150f, 48f, 30f, 80f, 56f)) {
+            compose.runOnIdle { hour = h }
+            compose.waitForIdle()
+            val node = compose.onAllNodesWithText("Call with Sam", useUnmergedTree = true).fetchSemanticsNodes().first { it.layoutInfo.isPlaced }
+            val layout = mutableListOf<TextLayoutResult>().also { node.config[SemanticsActions.GetTextLayoutResult].action!!(it) }.single()
+            // Lo spazio per il titolo: mezz'ora (o l'altezza minima) meno i margini del riquadro, 1 sopra e sotto e 2 in alto
+            val room = (maxOf(h / 2, 20.5f) - 4) * density
+            assertTrue("con l'ora da $h: ${layout.lineCount} righe alte ${layout.getLineBottom(layout.lineCount - 1)} in $room", layout.getLineBottom(layout.lineCount - 1) <= room + 2)
+        }
     }
 
     /** Prima, in due riquadri affiancati nella Settimana, si leggeva "09:0". */
