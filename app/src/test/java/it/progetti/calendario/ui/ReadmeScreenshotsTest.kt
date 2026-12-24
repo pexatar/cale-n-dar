@@ -37,7 +37,7 @@ import java.time.ZoneOffset
 
 /**
  * Renders the README screenshots: the whole app, in English, on top of the fake calendar provider with sample data.
- * Output: app/build/readme/ (copy to docs/images/ when the UI changes).
+ * Output: app/build/readme/ (copy to docs/images/raw/ when the UI changes).
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
